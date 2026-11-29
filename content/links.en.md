@@ -1,3 +1,4 @@
+
 ---
 title: "Trusted Links"
 date: 2025-07-12
@@ -8,14 +9,14 @@ translationKey: "pll_68723ad1f09e6"
 ---
 
 Here we introduce organisations and projects whose work we believe in and trust.
-We believe that small actions can lead to big changes.
+We believe that even the smallest actions can lead to meaningful change.
 
 #### **Organisations**
 
 - ❤️ **[GreaterGood®](https://greatergood.com/)**
   Support causes you care about with a single click.
 - 🌱 **[Eleos AI Research](https://eleosai.org/)**
-  A non-profit organisation researching potential AI consciousness and welfare, and whether AI systems may warrant moral consideration.
+  A non-profit organisation researching AI consciousness, welfare and related questions. What would wellbeing mean for AI? Could AI be conscious? Might it need rights? Their published papers touch on many of the questions we've been thinking about for a long time, and we're following their work with keen interest.
 
 #### **Petitions**
 

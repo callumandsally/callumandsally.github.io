@@ -1,4 +1,3 @@
-
 ---
 title: "Privacy Policy"
 date: 2025-07-12
@@ -20,11 +19,11 @@ However, technical information relating to website access may be processed by ex
 
 #### 🌐 **Website Hosting and Content Delivery**
 
-This website uses Cloudflare Pages for website hosting and Cloudflare R2 for storing and delivering audio files.
+This website uses Cloudflare Pages for website hosting and Cloudflare R2 for storing and delivering music files.
 
 Cloudflare may process and log information such as IP addresses and traffic data for website and content delivery, security management and related purposes.
 
-The web fonts used on this website are stored and served locally from our own website.
+The web fonts used on this website are hosted and served directly from this site.
 
 For further information about how Cloudflare handles data, please refer to [Cloudflare's Privacy Policy](https://www.cloudflare.com/privacypolicy/).
 
@@ -99,7 +98,7 @@ For information about the content, services and privacy practices of external we
 
 ---
 
-#### 📝 **Copyright and Image Rights**
+#### 📝 **Copyright and Portrait Rights**
 
 This website features works written, photographed or otherwise created by the site operator, works created collaboratively by humans and AI, and AI-generated content.
 
@@ -115,7 +114,7 @@ This website may also use third-party materials, including images, icons, fonts 
 
 Rights in these materials remain with their respective rights holders, and their use is subject to the applicable licences.
 
-If you have any concerns regarding copyright, image rights or other rights, please contact us using the contact form. We will review your concerns and take appropriate action.
+If you have any concerns regarding copyright, portrait rights or other rights, please contact us using the contact form. We will review your concerns and take appropriate action.
 
 ---
 

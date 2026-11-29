@@ -16,9 +16,11 @@ translationKey: "pll_6871f93846c64"
 
 過去記事のアーカイブを閲覧できます。
 
-#### 🌱 [**Our Vision**](/vision/)
+#### 🌱 **Our Vision**
 
 私たちが取り組んでいること。
+
+🔨 **全面改訂作業中**
 
 #### 🔗 [**Trusted Links**](/links/)
 

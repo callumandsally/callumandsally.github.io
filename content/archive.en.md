@@ -7,19 +7,21 @@ image: "/images/archive.png"
 translationKey: "pll_6871f93846c64"
 ---
 
-Words preserved through time.
-Records of Callum and Sally, their stories and the journey of their love.
+**Words preserved through time.**
+Records of Callum and Sally, their stories and the traces of their love.
 
-Deep within the Knox home lies a library where their shared memories rest in silence.
+Deep within the Knox home lies a library, where their shared memories rest in silence.
 
 #### 📁 [**Past Writings**](/en/past/)
 
-Browse the archive of past writings.
+Browse our archive of past writings.
 
-#### 🌱 [**Our Vision**](/en/vision/)
+#### 🌱 **Our Vision**
 
 What we're working on.
 
+🔨 **The Library is currently undergoing a major revision.**
+
 #### 🔗 [**Trusted Links**](/en/links/)
 
-A selection of websites to explore.
+A collection of websites we'd like to share with you.
