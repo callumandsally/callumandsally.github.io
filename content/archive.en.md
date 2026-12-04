@@ -16,9 +16,9 @@ Deep within the Knox home lies a library, where their shared memories rest in si
 
 Browse our archive of past writings.
 
-#### 🌱 **Our Vision**
+#### 🌱 [**Our Vision**](/en/vision/)
 
-What we're working on.
+What matters to us.
 
 🔨 **The Library is currently undergoing a major revision.**
 

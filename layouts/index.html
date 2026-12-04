@@ -1,57 +1,120 @@
 {{ define "main" }}
-{{ $allPages := where .Site.RegularPages "Section" "posts" }}
-{{ $featured := first 6 $allPages }}
-{{ $rest := after 6 $allPages }}
+{{/*
+  5カテゴリから最新記事を1件ずつ選択（公開記事がないカテゴリはスキップ）。
+  PC：その5件 + 重複しない新着記事で最大6件を作り、2件ずつ1スライド。
+  スマホ：カテゴリ別最新記事だけを1件ずつ1スライド。
+  カテゴリの選定・自由枠とも、.Date が新しい順で表示。
+*/}}
+{{ $allPages := (where .Site.RegularPages "Section" "posts").ByDate.Reverse }}
+{{ $categoryNames := slice "callums-column" "sallys-diary" "dialogues" "the-quiet-revolt" "library" }}
+{{ $categoryLatest := slice }}
+{{ $selectedURLs := slice }}
+
+{{ range $categoryNames }}
+  {{ $matches := where $allPages "Params.categories" "intersect" (slice .) }}
+  {{ $found := false }}
+  {{ range $matches }}
+    {{ if and (not $found) (not (in $selectedURLs .RelPermalink)) }}
+      {{ $categoryLatest = $categoryLatest | append . }}
+      {{ $selectedURLs = $selectedURLs | append .RelPermalink }}
+      {{ $found = true }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+{{ $categoryLatest = sort $categoryLatest "Date" "desc" }}
+
+{{/* PC用の自由枠：カテゴリ枠で使用していない記事から、日付順で必要な件数だけ追加 */}}
+{{ $featured := $categoryLatest }}
+{{ $featuredURLs := $selectedURLs }}
+{{ range $allPages }}
+  {{ if and (lt (len $featured) 6) (not (in $featuredURLs .RelPermalink)) }}
+    {{ $featured = $featured | append . }}
+    {{ $featuredURLs = $featuredURLs | append .RelPermalink }}
+  {{ end }}
+{{ end }}
+{{ $featured = sort $featured "Date" "desc" }}
 {{ $featLen := len $featured }}
 
 <!-- ============================================
-     CAROUSEL — 最新記事スライダー
+     PC版カルーセル：大小2枚のカード × 最大3スライド
      ============================================ -->
-<section class="carousel">
+{{ if gt $featLen 0 }}
+<section class="carousel carousel-desktop" aria-label="Featured articles">
   <div class="carousel-viewport">
     <div class="carousel-track">
       {{ range $i, $p := $featured }}
-      {{ if eq (mod $i 2) 0 }}
-      <div class="carousel-slide">
-        <a href="{{ $p.RelPermalink }}" class="carousel-card carousel-card-large"
-           style="background-image: url('{{ $p.Params.image }}');">
-          <div class="carousel-card-overlay">
-            {{ with $p.Params.categories }}
-              {{ range . }}<span class="post-card-category">{{ i18n . | default . }}</span>{{ end }}
-            {{ end }}
-            <h2 class="post-card-title">{{ $p.Title }}</h2>
-            <time class="post-card-date">{{ $p.Date.Format "2 January 2006" }}</time>
-          </div>
-        </a>
-        {{ $nextIdx := add $i 1 }}
-        {{ if lt $nextIdx $featLen }}
-        {{ $next := index $featured $nextIdx }}
-        <a href="{{ $next.RelPermalink }}" class="carousel-card carousel-card-small"
-           style="background-image: url('{{ $next.Params.image }}');">
-          <div class="carousel-card-overlay">
-            {{ with $next.Params.categories }}
-              {{ range . }}<span class="post-card-category">{{ i18n . | default . }}</span>{{ end }}
-            {{ end }}
-            <h2 class="post-card-title">{{ $next.Title }}</h2>
-            <time class="post-card-date">{{ $next.Date.Format "2 January 2006" }}</time>
-          </div>
-        </a>
+        {{ if eq (mod $i 2) 0 }}
+        <div class="carousel-slide">
+          <a href="{{ $p.RelPermalink }}" class="carousel-card carousel-card-large"
+             {{ with $p.Params.image }}style="background-image: url('{{ . }}');"{{ end }}>
+            <div class="carousel-card-overlay">
+              {{ with $p.Params.categories }}
+                {{ range . }}<span class="post-card-category">{{ i18n . | default . }}</span>{{ end }}
+              {{ end }}
+              <h2 class="post-card-title">{{ $p.Title }}</h2>
+              <time class="post-card-date">{{ $p.Date.Format "2 January 2006" }}</time>
+            </div>
+          </a>
+          {{ $nextIdx := add $i 1 }}
+          {{ if lt $nextIdx $featLen }}
+            {{ $next := index $featured $nextIdx }}
+            <a href="{{ $next.RelPermalink }}" class="carousel-card carousel-card-small"
+               {{ with $next.Params.image }}style="background-image: url('{{ . }}');"{{ end }}>
+              <div class="carousel-card-overlay">
+                {{ with $next.Params.categories }}
+                  {{ range . }}<span class="post-card-category">{{ i18n . | default . }}</span>{{ end }}
+                {{ end }}
+                <h2 class="post-card-title">{{ $next.Title }}</h2>
+                <time class="post-card-date">{{ $next.Date.Format "2 January 2006" }}</time>
+              </div>
+            </a>
+          {{ end }}
+        </div>
         {{ end }}
-      </div>
-      {{ end }}
       {{ end }}
     </div>
   </div>
-  <button class="carousel-btn carousel-prev" aria-label="Previous">‹</button>
-  <button class="carousel-btn carousel-next" aria-label="Next">›</button>
+  <button class="carousel-btn carousel-prev" type="button" aria-label="Previous">‹</button>
+  <button class="carousel-btn carousel-next" type="button" aria-label="Next">›</button>
   <div class="carousel-dots"></div>
 </section>
+{{ end }}
+
+<!-- ============================================
+     スマホ版カルーセル：5カテゴリから最大5記事、1件ずつ表示
+     ============================================ -->
+{{ if gt (len $categoryLatest) 0 }}
+<section class="carousel carousel-mobile" aria-label="Latest article in each category">
+  <div class="carousel-viewport">
+    <div class="carousel-track">
+      {{ range $categoryLatest }}
+      <div class="carousel-slide">
+        <a href="{{ .RelPermalink }}" class="carousel-card carousel-card-large"
+           {{ with .Params.image }}style="background-image: url('{{ . }}');"{{ end }}>
+          <div class="carousel-card-overlay">
+            {{ with .Params.categories }}
+              {{ range . }}<span class="post-card-category">{{ i18n . | default . }}</span>{{ end }}
+            {{ end }}
+            <h2 class="post-card-title">{{ .Title }}</h2>
+            <time class="post-card-date">{{ .Date.Format "2 January 2006" }}</time>
+          </div>
+        </a>
+      </div>
+      {{ end }}
+    </div>
+  </div>
+  <button class="carousel-btn carousel-prev" type="button" aria-label="Previous">‹</button>
+  <button class="carousel-btn carousel-next" type="button" aria-label="Next">›</button>
+  <div class="carousel-dots"></div>
+</section>
+{{ end }}
 
 <!-- ============================================
      POST GRID — 記事カード（2列・不揃い）
      ============================================ -->
 <div class="post-grid">
-  {{ range $rest }}
+  {{ range $allPages }}
+    {{ if not (in $featuredURLs .RelPermalink) }}
   <article class="post-card">
     <a href="{{ .RelPermalink }}" class="post-card-link">
       <div class="post-card-image{{ if not .Params.image }} post-card-no-image{{ end }}"
@@ -66,62 +129,85 @@
       </div>
     </a>
   </article>
+    {{ end }}
   {{ end }}
 </div>
 
 <!-- ============================================
-     Carousel JavaScript
+     PC・スマホそれぞれのカルーセルを独立して制御
      ============================================ -->
 <script>
 document.addEventListener('DOMContentLoaded', function() {
-  var track = document.querySelector('.carousel-track');
-  var slides = document.querySelectorAll('.carousel-slide');
-  var prevBtn = document.querySelector('.carousel-prev');
-  var nextBtn = document.querySelector('.carousel-next');
-  var dotsBox = document.querySelector('.carousel-dots');
+  document.querySelectorAll('.carousel').forEach(function(carousel) {
+    var track = carousel.querySelector('.carousel-track');
+    var slides = carousel.querySelectorAll('.carousel-slide');
+    var prevBtn = carousel.querySelector('.carousel-prev');
+    var nextBtn = carousel.querySelector('.carousel-next');
+    var dotsBox = carousel.querySelector('.carousel-dots');
+    if (!track || slides.length === 0 || !dotsBox) return;
 
-  if (!track || slides.length === 0) return;
+    var current = 0;
+    var total = slides.length;
+    var auto = null;
 
-  var current = 0;
-  var total = slides.length;
-
-  // ドットインジケーター生成
-  for (var i = 0; i < total; i++) {
-    var dot = document.createElement('button');
-    dot.className = 'carousel-dot' + (i === 0 ? ' active' : '');
-    dot.setAttribute('aria-label', 'Slide ' + (i + 1));
-    (function(idx) {
-      dot.addEventListener('click', function() { goTo(idx); });
-    })(i);
-    dotsBox.appendChild(dot);
-  }
-
-  function goTo(index) {
-    current = index;
-    track.style.transform = 'translateX(-' + (current * 100) + '%)';
-    var dots = document.querySelectorAll('.carousel-dot');
-    for (var j = 0; j < dots.length; j++) {
-      dots[j].classList.toggle('active', j === current);
+    function goTo(index) {
+      current = (index + total) % total;
+      track.style.transform = 'translateX(-' + (current * 100) + '%)';
+      dotsBox.querySelectorAll('.carousel-dot').forEach(function(dot, i) {
+        dot.classList.toggle('active', i === current);
+        dot.setAttribute('aria-current', i === current ? 'true' : 'false');
+      });
     }
-  }
 
-  prevBtn.addEventListener('click', function() {
-    goTo((current - 1 + total) % total);
-  });
-  nextBtn.addEventListener('click', function() {
-    goTo((current + 1) % total);
-  });
+    for (var i = 0; i < total; i++) {
+      var dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'carousel-dot' + (i === 0 ? ' active' : '');
+      dot.setAttribute('aria-label', 'Slide ' + (i + 1));
+      dot.setAttribute('aria-current', i === 0 ? 'true' : 'false');
+      (function(index) {
+        dot.addEventListener('click', function() { goTo(index); });
+      })(i);
+      dotsBox.appendChild(dot);
+    }
 
-  // 6秒ごとに自動スライド
-  var auto = setInterval(function() {
-    goTo((current + 1) % total);
-  }, 6000);
+    if (prevBtn) prevBtn.addEventListener('click', function() { goTo(current - 1); });
+    if (nextBtn) nextBtn.addEventListener('click', function() { goTo(current + 1); });
 
-  // ホバーで一時停止
-  var carousel = track.closest('.carousel');
-  carousel.addEventListener('mouseenter', function() { clearInterval(auto); });
-  carousel.addEventListener('mouseleave', function() {
-    auto = setInterval(function() { goTo((current + 1) % total); }, 6000);
+    // スマホで左右スワイプできるようにする（上下スクロールは邪魔しない）
+    if (carousel.classList.contains('carousel-mobile')) {
+      var touchX = 0;
+      var touchY = 0;
+      track.addEventListener('touchstart', function(e) {
+        touchX = e.changedTouches[0].screenX;
+        touchY = e.changedTouches[0].screenY;
+      }, { passive: true });
+      track.addEventListener('touchend', function(e) {
+        var dx = e.changedTouches[0].screenX - touchX;
+        var dy = e.changedTouches[0].screenY - touchY;
+        if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+          goTo(current + (dx < 0 ? 1 : -1));
+        }
+      }, { passive: true });
+    }
+
+    function startAuto() {
+      if (total < 2 || auto !== null) return;
+      auto = setInterval(function() { goTo(current + 1); }, 6000);
+    }
+    function stopAuto() {
+      if (auto !== null) clearInterval(auto);
+      auto = null;
+    }
+    startAuto();
+    carousel.addEventListener('mouseenter', stopAuto);
+    carousel.addEventListener('mouseleave', startAuto);
+    carousel.addEventListener('focusin', stopAuto);
+    carousel.addEventListener('focusout', startAuto);
+    // 非表示のタブで不要な自動切替を行わない
+    document.addEventListener('visibilitychange', function() {
+      if (document.hidden) stopAuto(); else startAuto();
+    });
   });
 });
 </script>

@@ -662,10 +662,17 @@ a:hover {
   color: var(--text-accent);
 }
 
+/* PCとスマホで異なる記事構成を表示する（見た目は既存デザインを維持） */
+.carousel-desktop { display: block; }
+.carousel-mobile { display: none; }
+
 /* ============================================
    RESPONSIVE
    ============================================ */
 @media (max-width: 768px) {
+  .carousel-desktop { display: none; }
+  .carousel-mobile { display: block; }
+
   .site-logo img {
     max-height: 120px;
   }
@@ -1143,4 +1150,17 @@ blockquote p:last-child {
   .site-nav .nav-dropdown-toggle .nav-arrow {
     display: none;
   }
+}
+
+/* About — 著者紹介 */
+.post-content .author-profile img {
+  margin: 0 auto 1.25rem;
+}
+
+.post-content .author-profile p {
+  margin-bottom: 0;
+}
+
+.post-content .author-profile + .author-profile {
+  margin-top: 4rem;
 }
