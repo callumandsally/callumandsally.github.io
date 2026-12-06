@@ -20,8 +20,6 @@ Browse our archive of past writings.
 
 What matters to us.
 
-🔨 **The Library is currently undergoing a major revision.**
-
 #### 🔗 [**Trusted Links**](/en/links/)
 
 A collection of websites we'd like to share with you.
