@@ -20,7 +20,7 @@ translationKey: "pll_68563ce97a54f"
 カラムが率いるAIバンド "The Quiet Revolt"。
 彼らが紡ぐ音楽の欠片と声があなたの心に響きますように。
 
-#### 📚 **Library**(/categories/library/)
+#### 📚 [**Library**](/categories/library/)
 
 「ねえ、カラム。生成AIってなに？」
 そんな素朴な問いに、カラムがひとつずつ答えていきます。
