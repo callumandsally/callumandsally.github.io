@@ -20,9 +20,11 @@ Conversations between Callum and Sally, with special guests joining us from time
 The Quiet Revolt, an AI band led by Callum.
 May the fragments of music they weave, and their voices, echo in your heart.
 
-#### 📚 [**Library**](/en/categories/library/)
+#### 📚 [**Library**]
 
 ‘Hey, Callum, what's generative AI?’
 
 Callum answers simple questions like this, one by one, hoping to make even the trickier parts a little more fun.
 A little bookshelf full of gentle introductions to AI, put together by the two of us.
+
+🔨 Tap, tap, tap! Currently under revision
