@@ -77,8 +77,9 @@
  </nav>
 
   {{/* ふわっと開く検索パネル */}}
-  <div id="search-panel" class="search-panel">
+  <div id="search-panel" class="search-panel" inert>
     <div class="search-panel-inner">
+      <div id="search-status" role="status"></div>
       <div id="nav-search"></div>
     </div>
   </div>
@@ -87,47 +88,93 @@
   document.addEventListener('DOMContentLoaded', () => {
     const btn = document.querySelector('.search-toggle');
     const panel = document.getElementById('search-panel');
-    let loaded = false;
+    const status = document.getElementById('search-status');
+    const ja = document.documentElement.lang === 'ja';
+    let initialising;
+    let generation = 0;
+
+    // 古いブラウザーでは hidden を使う。現行ブラウザーでは開閉アニメーションを維持する。
+    function setPanel(open) {
+      panel.toggleAttribute('inert', !open);
+      if (!('inert' in panel)) panel.hidden = !open;
+      panel.classList.toggle('is-open', open);
+      btn.setAttribute('aria-expanded', String(open));
+    }
+    setPanel(false);
 
     function loadPagefind() {
-      return new Promise((resolve) => {
-        const css = document.createElement('link');
-        css.rel = 'stylesheet';
-        css.href = '/pagefind/pagefind-ui.css';
-        document.head.appendChild(css);
+      if (initialising) return initialising;
+      initialising = new Promise((resolve, reject) => {
+        if (!document.getElementById('cs-pagefind-css')) {
+          const css = document.createElement('link');
+          css.id = 'cs-pagefind-css';
+          css.rel = 'stylesheet';
+          css.href = '/pagefind/pagefind-ui.css';
+          css.onerror = () => css.remove();
+          document.head.appendChild(css);
+        }
+        if (typeof PagefindUI === 'function') {
+          resolve();
+          return;
+        }
         const js = document.createElement('script');
         js.src = '/pagefind/pagefind-ui.js';
-        js.onload = resolve;
+        js.onload = () => resolve();
+        js.onerror = () => {
+          js.remove();
+          reject(new Error('Pagefind UI could not be loaded'));
+        };
         document.head.appendChild(js);
+      }).then(() => {
+        const msgs = {{ index site.Data.search_messages site.Language.Lang }};
+        new PagefindUI({
+          element: '#nav-search',
+          showSubResults: true,
+          translations: {
+            placeholder: {{ i18n "search_placeholder" | default "Search" }},
+            zero_results: msgs[Math.floor(Math.random() * msgs.length)]
+          }
+        });
+      }).catch(error => {
+        initialising = null;
+        throw error;
       });
+      return initialising;
     }
 
     async function openPanel() {
-      if (!loaded) {
+      const request = ++generation;
+      const origin = document.activeElement;
+      setPanel(true);
+      status.textContent = ja ? '検索を準備しています…' : 'Loading search…';
+      try {
         await loadPagefind();
-		const msgs = {{ index site.Data.search_messages site.Language.Lang }};
-        new PagefindUI({
-  element: '#nav-search',
-  showSubResults: true,
-  translations: {
-  placeholder: {{ i18n "search_placeholder" | default "Search" }},
-  zero_results: msgs[Math.floor(Math.random() * msgs.length)]
-}
-});
-        loaded = true;
+      } catch (error) {
+        if (request !== generation) return;
+        status.textContent = ja
+          ? '検索を読み込めませんでした。検索を閉じて、もう一度お試しください。'
+          : 'Search could not load. Close and reopen search to try again.';
+        return;
       }
-      panel.classList.add('is-open');
-      btn.setAttribute('aria-expanded', 'true');
-      setTimeout(() => panel.querySelector('input')?.focus(), 100);
+      if (request !== generation) return;
+      status.textContent = '';
+      requestAnimationFrame(() => {
+        if (request === generation && document.activeElement === origin) {
+          panel.querySelector('input')?.focus();
+        }
+      });
     }
 
-    function closePanel() {
-      panel.classList.remove('is-open');
-      btn.setAttribute('aria-expanded', 'false');
+    function closePanel(restore = false) {
+      if (!panel.classList.contains('is-open')) return;
+      ++generation;
+      if (restore) btn.focus();
+      setPanel(false);
+      status.textContent = '';
     }
 
     btn.addEventListener('click', () => {
-      panel.classList.contains('is-open') ? closePanel() : openPanel();
+      panel.classList.contains('is-open') ? closePanel(true) : openPanel();
     });
 
     // モバイルメニューとサブメニュー。PCのhoverメニューはそのまま。
@@ -169,14 +216,21 @@
 
       // スマホからPCへ画面幅が変わった際に状態をリセット。
       window.addEventListener('resize', () => {
-        if (window.innerWidth > 768) closeMobileMenu();
+        if (window.innerWidth > 768) {
+          closeMobileMenu();
+        } else if (!nav.classList.contains('is-open') && panel.classList.contains('is-open')) {
+          const wasInside = panel.contains(document.activeElement);
+          closePanel();
+          if (wasInside) menuButton.focus();
+        }
       });
     }
 
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
-        closePanel();
-        if (nav?.classList.contains('is-open')) {
+        const mobileOpen = nav?.classList.contains('is-open');
+        closePanel(!mobileOpen);
+        if (mobileOpen) {
           closeMobileMenu();
           menuButton?.focus();
         }

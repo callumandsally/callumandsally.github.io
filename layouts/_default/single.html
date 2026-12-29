@@ -44,7 +44,7 @@
   {{/* アイキャッチ画像 */}}
   {{ with .Params.image }}
   <figure class="post-featured-image">
-    <img src="{{ . }}" alt="{{ $.Title }}" loading="lazy">
+    <img src="{{ . }}" alt="{{ $.Params.imagealt | default $.Title }}" loading="lazy">
   </figure>
   {{ end }}
 

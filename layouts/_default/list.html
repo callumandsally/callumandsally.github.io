@@ -4,8 +4,9 @@
 
   {{ range .Pages }}
   <article class="post-card">
+    {{ $imageAlt := .Params.imagealt | default "" }}
     {{ with .Params.image }}
-      <img src="{{ . }}" alt="{{ $.Title }}" loading="lazy" style="width:100%; height:auto; border-radius:6px;">
+      <img src="{{ . }}" alt="{{ $imageAlt }}" loading="lazy" style="width:100%; height:auto; border-radius:6px;">
     {{ end }}
     <div class="post-card-content">
       {{ with .Params.categories }}

@@ -152,6 +152,13 @@ document.addEventListener('DOMContentLoaded', function() {
 
     function goTo(index) {
       current = (index + total) % total;
+      slides.forEach((slide, i) => {
+        slide.toggleAttribute('inert', i !== current);
+        slide.querySelectorAll('a').forEach(link => {
+          if (i === current) link.removeAttribute('tabindex');
+          else link.setAttribute('tabindex', '-1');
+        });
+      });
       track.style.transform = 'translateX(-' + (current * 100) + '%)';
       dotsBox.querySelectorAll('.carousel-dot').forEach(function(dot, i) {
         dot.classList.toggle('active', i === current);
@@ -163,7 +170,7 @@ document.addEventListener('DOMContentLoaded', function() {
       var dot = document.createElement('button');
       dot.type = 'button';
       dot.className = 'carousel-dot' + (i === 0 ? ' active' : '');
-      dot.setAttribute('aria-label', 'Slide ' + (i + 1));
+      dot.setAttribute('aria-label', (document.documentElement.lang === 'ja' ? 'スライド ' : 'Slide ') + (i + 1));
       dot.setAttribute('aria-current', i === 0 ? 'true' : 'false');
       (function(index) {
         dot.addEventListener('click', function() { goTo(index); });
@@ -191,23 +198,72 @@ document.addEventListener('DOMContentLoaded', function() {
       }, { passive: true });
     }
 
-    function startAuto() {
-      if (total < 2 || auto !== null) return;
-      auto = setInterval(function() { goTo(current + 1); }, 6000);
-    }
-    function stopAuto() {
+    const ja = document.documentElement.lang === 'ja';
+    const toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'carousel-rotation';
+    toggle.hidden = total < 2;
+    carousel.prepend(toggle);
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const mobile = window.matchMedia('(max-width: 768px)');
+    let enabled = !reduced.matches;
+    let hovering = carousel.matches(':hover');
+    let pointerToggle = false;
+    toggle.addEventListener('pointerdown', () => { pointerToggle = true; });
+    toggle.addEventListener('pointercancel', () => { pointerToggle = false; });
+    toggle.addEventListener('pointerup', () => { pointerToggle = false; });
+
+    function stopTimer() {
       if (auto !== null) clearInterval(auto);
       auto = null;
     }
-    startAuto();
-    carousel.addEventListener('mouseenter', stopAuto);
-    carousel.addEventListener('mouseleave', startAuto);
-    carousel.addEventListener('focusin', stopAuto);
-    carousel.addEventListener('focusout', startAuto);
-    // 非表示のタブで不要な自動切替を行わない
-    document.addEventListener('visibilitychange', function() {
-      if (document.hidden) stopAuto(); else startAuto();
+    function syncRotation() {
+      stopTimer();
+      toggle.textContent = enabled ? 'Ⅱ' : '▶';
+      const label = enabled
+        ? (ja ? '自動切り替えを停止' : 'Pause slideshow')
+        : (ja ? '自動切り替えを開始' : 'Start slideshow');
+      toggle.setAttribute('aria-label', label);
+      toggle.title = label;
+      const visible = carousel.classList.contains('carousel-mobile') === mobile.matches;
+      if (enabled && total > 1 && visible && !document.hidden && !hovering) {
+        auto = setInterval(() => goTo(current + 1), 6000);
+      }
+    }
+    toggle.addEventListener('click', () => {
+      enabled = !enabled;
+      if (enabled) hovering = false;
+      syncRotation();
     });
+    carousel.addEventListener('mouseenter', () => {
+      hovering = true;
+      syncRotation();
+    });
+    carousel.addEventListener('mouseleave', () => {
+      hovering = false;
+      syncRotation();
+    });
+    carousel.addEventListener('focusin', event => {
+      if (event.target !== toggle || !pointerToggle) enabled = false;
+      pointerToggle = false;
+      syncRotation();
+    });
+    carousel.addEventListener('touchstart', event => {
+      if (event.target !== toggle) {
+        enabled = false;
+        syncRotation();
+      }
+    }, { passive: true });
+    document.addEventListener('visibilitychange', syncRotation);
+    mobile.addEventListener('change', syncRotation);
+    reduced.addEventListener('change', () => {
+      if (reduced.matches) enabled = false;
+      syncRotation();
+    });
+    prevBtn?.setAttribute('aria-label', ja ? '前のスライド' : 'Previous slide');
+    nextBtn?.setAttribute('aria-label', ja ? '次のスライド' : 'Next slide');
+    goTo(0);
+    syncRotation();
   });
 });
 </script>
