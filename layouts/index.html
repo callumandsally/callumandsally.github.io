@@ -112,7 +112,7 @@
 {{/* 本日のおすすめ。日英共通の日程で、下書きと未翻訳の候補は出力しない。 */}}
 {{ $isEN := eq site.Language.Lang "en" }}
 {{ $picks := slice }}
-{{ with hugo.Data.recommendations }}
+{{ with readFile "data/recommendations.yaml" | transform.Unmarshal }}
   {{ range where .items "draft" false }}
     {{ if and .ja.title .en.title }}
       {{ $work := index . site.Language.Lang }}
