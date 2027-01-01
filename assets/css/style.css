@@ -1192,3 +1192,120 @@ blockquote p:last-child {
 @media (prefers-reduced-motion: reduce) {
   .carousel-track, .carousel-dot { transition: none; }
 }
+
+/* 本日のおすすめ — ホーム限定 */
+#cs-pick {
+  --cs-serif: 'Cormorant Garamond', 'Source Serif 4', 'Yu Mincho', 'Hiragino Mincho ProN', 'Noto Serif CJK JP', serif;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1.1rem 2.5rem 0;
+  text-align: center;
+  color: #39345e;
+  line-height: 1.55;
+}
+#cs-pick[hidden], #cs-pick [hidden], #cs-pick p:empty { display: none; }
+.cs-pick-cap, .cs-pick-meta, .cs-pick-kind {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.cs-pick-cap { gap: 16px; }
+.cs-pick-cap::before, .cs-pick-cap::after {
+  content: '';
+  height: 1px;
+  background: #ccc5df;
+  flex: 1;
+}
+.cs-spray { width: 60px; display: flex; align-items: center; }
+.cs-spray:last-child { transform: scaleX(-1); }
+.cs-spray svg { width: 100%; height: auto; }
+#cs-pick-head {
+  font: 400 1.22rem/1.5 var(--cs-serif);
+  letter-spacing: .15em;
+  padding-left: .15em;
+  color: #504776;
+  white-space: nowrap;
+}
+#cs-pick-head:lang(en) { font-size: 1.52rem; letter-spacing: .026em; }
+.cs-pick-body { max-width: 660px; margin: 25px auto 0; overflow-wrap: anywhere; }
+.cs-pick-meta { gap: 13px; font-size: .875rem; color: #665e8f; letter-spacing: .06em; line-height: 1.65; }
+.cs-pick-kind { gap: .42rem; }
+.cs-pick-kind::before {
+  content: '';
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #948bbf;
+  margin-right: 6px;
+}
+#cs-pick h3 {
+  font: 400 clamp(2rem, 3.1vw, 2.85rem)/1.32 var(--cs-serif);
+  color: inherit;
+  letter-spacing: .045em;
+  margin: 8px auto 7px;
+  text-wrap: balance;
+  line-break: strict;
+}
+#cs-pick h3.is-latin { font-weight: 500; letter-spacing: .005em; }
+#cs-pick h3.is-long { font-size: clamp(1.55rem, 2.8vw, 2.05rem); }
+#cs-pick a { color: inherit; }
+#cs-pick a span {
+  display: inline-block;
+  width: .27em;
+  height: .27em;
+  margin: 0 -.4em 0 .13em;
+  position: relative;
+  vertical-align: .45em;
+  color: #756c9b;
+  border-top: 1.3px solid;
+  border-right: 1.3px solid;
+}
+#cs-pick a span::after {
+  content: '';
+  position: absolute;
+  width: 148%;
+  height: 1.3px;
+  background: currentColor;
+  right: 0;
+  top: -.5px;
+  transform-origin: right center;
+  transform: rotate(-45deg);
+}
+#cs-pick h3:has(a) { padding-inline: .7em; }
+#cs-pick a:is(:hover,:focus-visible) {
+  color: #4266ad;
+  text-decoration: underline;
+  text-underline-offset: .16em;
+  text-decoration-thickness: 1px;
+}
+.cs-pick-by, .cs-pick-edition { font-size: 1rem; color: #534e74; line-height: 1.7; letter-spacing: .03em; text-wrap: balance; }
+.cs-pick-edition { font-size: .875rem; color: #655c85; }
+.cs-tea { text-align: center; margin: 1.5rem auto 0; }
+.cs-tea a { position: relative; display: inline-grid; place-items: center; width: 46px; height: 46px; vertical-align: middle; }
+.cs-tea a:focus-visible, #cs-pick a:focus-visible { outline: 2px solid #6252a0; outline-offset: 4px; }
+.cs-steam { position: absolute; bottom: 32px; left: 11px; opacity: 0; pointer-events: none; }
+.cs-tea a:is(:hover,:focus-visible) .cs-steam { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .cs-tea a:is(:hover,:focus-visible) .cs-steam path { animation: cs-drift 1.65s ease-in-out infinite both; }
+  .cs-steam path:nth-child(2) { animation-delay: -1.1s !important; }
+  .cs-steam path:last-child { animation-delay: -.5s !important; }
+}
+@keyframes cs-drift {
+  0% { opacity: 0; transform: translateY(5px); }
+  45% { opacity: .86; }
+  100% { opacity: 0; transform: translateY(-5px); }
+}
+@media (max-width: 768px) {
+  #cs-pick { padding-inline: 1rem; }
+  #cs-pick-head { font-size: 1.08rem; letter-spacing: .08em; }
+  #cs-pick-head:lang(en) { font-size: 1.28rem; }
+  .cs-spray { width: 37px; }
+  .cs-pick-cap { gap: 7px; }
+  .cs-pick-body { margin-top: 23px; }
+  .cs-pick-by { font-size: .94rem; }
+  #cs-pick h3 { font-size: 1.95rem; }
+  #cs-pick h3.is-long { font-size: 1.5rem; }
+  .cs-pick-meta { font-size: .84rem; gap: 8px; }
+  .cs-pick-kind::before { margin-right: 1px; }
+  .cs-tea { margin-top: 19px; }
+}

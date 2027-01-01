@@ -1,0 +1,1721 @@
+# Callum & Sally  /  本日のおすすめ  /  UTF-8
+# 表示したい作品だけ draft: false にします。true は日英とも非公開です。
+# ja と en の title が両方ある作品が対象です。作者や版の欄は空でも構いません。
+# day: "01-01" は指定日に優先表示。day: "" は空いている日の候補です。
+# 日付のある作品も空いている日に再登場します。同じ指定日は先に書いた作品を優先します。
+# kind は music / book / screen / story / game。id は作品ごとに別の名前にします。
+# url は任意。https:// から始まるリンクを入れるとタイトルから開けます。
+# note はメモ欄です。公開ページには出ません。
+items:
+
+  - id: "track-haru-no-umi"
+    day: "01-01"
+    kind: "music"
+    draft: true
+    url: ""
+    ja:
+      title: "春の海"
+      creator: "　宮城道雄"
+      edition: ""
+      note: ""
+    en:
+      title: "Haru no Umi"
+      creator: "Michio Miyagi"
+      edition: ""
+      note: ""
+
+  - id: "track-seven-nation-army"
+    day: "01-02"
+    kind: "music"
+    draft: true
+    url: ""
+    ja:
+      title: "Seven Nation Army"
+      creator: "The White Stripes"
+      edition: ""
+      note: ""
+    en:
+      title: "Seven Nation Army"
+      creator: "The White Stripes"
+      edition: ""
+      note: ""
+
+  - id: "sazae"
+    day: "01-03"
+    kind: "story"
+    draft: true
+    url: ""
+    ja:
+      title: "サザエさん"
+      creator: "　長谷川町子"
+      edition: ""
+      note: ""
+    en:
+      title: "Sazae-san"
+      creator: "Machiko Hasegawa"
+      edition: ""
+      note: ""
+
+  - id: "suzerain"
+    day: "01-04"
+    kind: "game"
+    draft: true
+    url: ""
+    ja:
+      title: "Suzerain"
+      creator: "　Torpor Games"
+      edition: ""
+      note: ""
+    en:
+      title: "Suzerain"
+      creator: "Torpor Games"
+      edition: ""
+      note: ""
+
+  - id: "track-the-real-me"
+    day: "01-12"
+    kind: "music"
+    draft: true
+    url: ""
+    ja:
+      title: "The Real Me"
+      creator: "The Who"
+      edition: ""
+      note: ""
+    en:
+      title: "The Real Me"
+      creator: "The Who"
+      edition: ""
+      note: ""
+
+  - id: "track-fragile"
+    day: "01-18"
+    kind: "music"
+    draft: true
+    url: ""
+    ja:
+      title: "Fragile"
+      creator: "Dirk Maassen"
+      edition: ""
+      note: ""
+    en:
+      title: "Fragile"
+      creator: "Dirk Maassen"
+      edition: ""
+      note: ""
+
+  - id: "ff7"
+    day: "01-31"
+    kind: "game"
+    draft: true
+    url: ""
+    ja:
+      title: "Final Fantasy VII"
+      creator: "スクウェア・エニックス"
+      edition: ""
+      note: ""
+    en:
+      title: "Final Fantasy VII"
+      creator: "Original game directed by Yoshinori Kitase"
+      edition: ""
+      note: ""
+
+  - id: "track-northern-lights"
+    day: "02-07"
+    kind: "music"
+    draft: true
+    url: ""
+    ja:
+      title: "Northern Lights"
+      creator: "Ola Gjeilo"
+      edition: ""
+      note: ""
+    en:
+      title: "Northern Lights"
+      creator: "Ola Gjeilo"
+      edition: ""
+      note: ""
+
+  - id: "dq3"
+    day: "02-10"
+    kind: "game"
+    draft: true
+    url: ""
+    ja:
+      title: "ドラゴンクエスト III"
+      creator: "スクウェア・エニックス"
+      edition: ""
+      note: ""
+    en:
+      title: "Dragon Quest III"
+      creator: "Original scenario and game design by Yuji Horii"
+      edition: ""
+      note: ""
+
+  - id: "track-thais"
+    day: "02-14"
+    kind: "music"
+    draft: true
+    url: ""
+    ja:
+      title: "Thaïs: Méditation"
+      creator: "ジュール・マスネ"
+      edition: ""
+      note: ""
+    en:
+      title: "Thaïs: Méditation"
+      creator: "Composed by Jules Massenet"
+      edition: ""
+      note: ""
+
+  - id: "track-swan"
+    day: "02-18"
+    kind: "music"
+    draft: true
+    url: ""
+    ja:
+      title: "白鳥"
+      creator: "　カミーユ・サン＝サーンス"
+      edition: "組曲《動物の謝肉祭》より"
+      note: ""
+    en:
+      title: "The Swan"
+      creator: "Camille Saint-Saëns"
+      edition: "From The Carnival of the Animals"
+      note: ""
+
+  - id: "track-spread-your-love"
+    day: "02-21"
+    kind: "music"
+    draft: true
+    url: ""
+    ja:
+      title: "Spread Your Love"
+      creator: "Black Rebel Motorcycle Club"
+      edition: ""
+      note: ""
+    en:
+      title: "Spread Your Love"
+      creator: "Black Rebel Motorcycle Club"
+      edition: ""
+      note: ""
+
+  - id: "i-am-a-cat"
+    day: "02-22"
+    kind: "book"
+    draft: true
+    url: ""
+    ja:
+      title: "吾輩は猫である"
+      creator: "夏目漱石"
+      edition: ""
+      note: ""
+    en:
+      title: "I Am a Cat"
+      creator: "Natsume Sōseki"
+      edition: ""
+      note: ""
+
+  - id: "ferdinand"
+    day: "02-29"
+    kind: "book"
+    draft: true
+    url: ""
+    ja:
+      title: "はなのすきなうし"
+      creator: "文　マンロー・リーフ　／　絵　ロバート・ローソン"
+      edition: ""
+      note: ""
+    en:
+      title: "The Story of Ferdinand"
+      creator: "Written by Munro Leaf · Illustrated by Robert Lawson"
+      edition: ""
+      note: ""
+
+  - id: "stardew"
+    day: "03-01"
+    kind: "game"
+    draft: true
+    url: ""
+    ja:
+      title: "Stardew Valley"
+      creator: "　ConcernedApe"
+      edition: ""
+      note: ""
+    en:
+      title: "Stardew Valley"
+      creator: "ConcernedApe"
+      edition: ""
+      note: ""
+
+  - id: "ff3"
+    day: "03-03"
+    kind: "game"
+    draft: true
+    url: ""
+    ja:
+      title: "Final Fantasy III"
+      creator: "スクウェア・エニックス"
+      edition: ""
+      note: ""
+    en:
+      title: "Final Fantasy III"
+      creator: "Original game directed by Hironobu Sakaguchi"
+      edition: ""
+      note: ""
+
+  - id: "help"
+    day: "03-08"
+    kind: "screen"
+    draft: true
+    url: ""
+    ja:
+      title: "ヘルプ　～心がつなぐストーリー～"
+      creator: "監督　テイト・テイラー"
+      edition: ""
+      note: ""
+    en:
+      title: "The Help"
+      creator: "Directed by Tate Taylor"
+      edition: ""
+      note: ""
+
+  - id: "unbound"
+    day: "03-20"
+    kind: "game"
+    draft: true
+    url: ""
+    ja:
+      title: "A Space for the Unbound"
+      creator: "開発　Mojiken Studio"
+      edition: ""
+      note: ""
+    en:
+      title: "A Space for the Unbound"
+      creator: "Developed by Mojiken Studio"
+      edition: ""
+      note: ""
+
+  - id: "track-circle-of-life"
+    day: "03-21"
+    kind: "music"
+    draft: true
+    url: ""
+    ja:
+      title: "Circle of Life"
+      creator: "原摩利彦"
+      edition: ""
+      note: ""
+    en:
+      title: "Circle of Life"
+      creator: "Marihiko Hara"
+      edition: ""
+      note: ""
+
+  - id: "erin"
+    day: "03-22"
+    kind: "screen"
+    draft: true
+    url: ""
+    ja:
+      title: "エリン・ブロコビッチ"
+      creator: "監督　スティーヴン・ソダーバーグ"
+      edition: ""
+      note: ""
+    en:
+      title: "Erin Brockovich"
+      creator: "Directed by Steven Soderbergh"
+      edition: ""
+      note: ""
+
+  - id: "track-utautai"
+    day: "03-27"
+    kind: "music"
+    draft: true
+    url: ""
+    ja:
+      title: "歌うたいのバラッド"
+      creator: "斉藤和義"
+      edition: ""
+      note: ""
+    en:
+      title: "Utautai no Ballad"
+      creator: "Kazuyoshi Saito"
+      edition: ""
+      note: ""
+
+  - id: "botchan"
+    day: "04-01"
+    kind: "book"
+    draft: true
+    url: ""
+    ja:
+      title: "坊っちゃん"
+      creator: "夏目漱石"
+      edition: ""
+      note: ""
+    en:
+      title: "Botchan"
+      creator: "Natsume Sōseki"
+      edition: ""
+      note: ""
+
+  - id: "track-arrival"
+    day: "04-02"
+    kind: "music"
+    draft: true
+    url: ""
+    ja:
+      title: "Arrival"
+      creator: "Thomas Williams"
+      edition: ""
+      note: ""
+    en:
+      title: "Arrival"
+      creator: "Thomas Williams"
+      edition: ""
+      note: ""
+
+  - id: "track-hana"
+    day: "04-04"
+    kind: "music"
+    draft: true
+    url: ""
+    ja:
+      title: "花"
+      creator: "瀧廉太郎"
+      edition: ""
+      note: ""
+    en:
+      title: "Hana"
+      creator: "Music by Rentarō Taki · Words by Hagoromo Takeshima"
+      edition: ""
+      note: ""
+
+  - id: "wonder"
+    day: "04-07"
+    kind: "screen"
+    draft: true
+    url: ""
+    ja:
+      title: "ワンダー　君は太陽"
+      creator: "監督　スティーヴン・チョボスキー"
+      edition: ""
+      note: ""
+    en:
+      title: "Wonder"
+      creator: "Directed by Stephen Chbosky"
+      edition: ""
+      note: ""
+
+  - id: "okami"
+    day: "04-08"
+    kind: "game"
+    draft: true
+    url: ""
+    ja:
+      title: "大神 絶景版"
+      creator: "原作版開発　クローバースタジオ　／　絶景版　カプコン"
+      edition: ""
+      note: ""
+    en:
+      title: "Ōkami HD"
+      creator: "Original game by Clover Studio · HD edition by Capcom"
+      edition: ""
+      note: ""
+
+  - id: "dictator"
+    day: "04-16"
+    kind: "screen"
+    draft: true
+    url: ""
+    ja:
+      title: "独裁者"
+      creator: "監督　チャールズ・チャップリン"
+      edition: ""
+      note: ""
+    en:
+      title: "The Great Dictator"
+      creator: "Directed by Charles Chaplin"
+      edition: ""
+      note: ""
+
+  - id: "track-sonnet"
+    day: "04-23"
+    kind: "music"
+    draft: true
+    url: ""
+    ja:
+      title: "Sonnet"
+      creator: "The Verve"
+      edition: ""
+      note: ""
+    en:
+      title: "Sonnet"
+      creator: "The Verve"
+      edition: ""
+      note: ""
+
+  - id: "detroit"
+    day: "05-01"
+    kind: "game"
+    draft: true
+    url: ""
+    ja:
+      title: "Detroit: Become Human"
+      creator: "開発　Quantic Dream"
+      edition: ""
+      note: ""
+    en:
+      title: "Detroit: Become Human"
+      creator: "Developed by Quantic Dream"
+      edition: ""
+      note: ""
+
+  - id: "track-kaze-wo-atsumete"
+    day: "05-04"
+    kind: "music"
+    draft: true
+    url: ""
+    ja:
+      title: "風をあつめて"
+      creator: "はっぴいえんど"
+      edition: ""
+      note: ""
+    en:
+      title: "Kaze wo Atsumete"
+      creator: "Happy End"
+      edition: ""
+      note: ""
+
+  - id: "ff5"
+    day: "05-05"
+    kind: "game"
+    draft: true
+    url: ""
+    ja:
+      title: "Final Fantasy V"
+      creator: "スクウェア・エニックス"
+      edition: ""
+      note: ""
+    en:
+      title: "Final Fantasy V"
+      creator: "Original game directed by Hironobu Sakaguchi"
+      edition: ""
+      note: ""
+
+  - id: "track-patapata-mama"
+    day: "05-10"
+    kind: "music"
+    draft: true
+    url: ""
+    ja:
+      title: "パタパタママ"
+      creator: "のこいのこ"
+      edition: ""
+      note: ""
+    en:
+      title: "Patapata Mama"
+      creator: "Noko Inoko"
+      edition: ""
+      note: ""
+
+  - id: "track-kono-michi"
+    day: "05-12"
+    kind: "music"
+    draft: true
+    url: ""
+    ja:
+      title: "この道"
+      creator: "作曲　山田耕筰　／　作詞　北原白秋"
+      edition: ""
+      note: ""
+    en:
+      title: "Kono Michi"
+      creator: "Music by Kōsaku Yamada · Words by Hakushū Kitahara"
+      edition: ""
+      note: ""
+
+  - id: "track-bara-no-hana"
+    day: "05-18"
+    kind: "music"
+    draft: true
+    url: ""
+    ja:
+      title: "ばらの花"
+      creator: "くるり"
+      edition: ""
+      note: ""
+    en:
+      title: "Bara no Hana"
+      creator: "Quruli"
+      edition: ""
+      note: ""
+
+  - id: "kon-and-aki"
+    day: "05-24"
+    kind: "book"
+    draft: true
+    url: ""
+    ja:
+      title: "こんとあき"
+      creator: "作・絵　林明子"
+      edition: ""
+      note: ""
+    en:
+      title: "Kon and Aki"
+      creator: "Written and illustrated by Akiko Hayashi"
+      edition: ""
+      note: ""
+
+  - id: "paddington"
+    day: "05-25"
+    kind: "screen"
+    draft: true
+    url: ""
+    ja:
+      title: "くまのパディントン"
+      creator: "原作　マイケル・ボンド　／　監督　アイヴァー・ウッド"
+      edition: "人形アニメ版"
+      note: ""
+    en:
+      title: "Paddington"
+      creator: "Based on the books by Michael Bond · Directed by Ivor Wood"
+      edition: "Stop-motion television series"
+      note: ""
+
+  - id: "track-my-generation"
+    day: "06-01"
+    kind: "music"
+    draft: true
+    url: ""
+    ja:
+      title: "My Generation"
+      creator: "The Who　／　作詞・作曲　ピート・タウンゼント"
+      edition: ""
+      note: ""
+    en:
+      title: "My Generation"
+      creator: "The Who · Written by Pete Townshend"
+      edition: ""
+      note: ""
+
+  - id: "taiko"
+    day: "06-02"
+    kind: "game"
+    draft: true
+    url: ""
+    ja:
+      title: "太閤立志伝V DX"
+      creator: "開発　コーエーテクモゲームス"
+      edition: ""
+      note: ""
+    en:
+      title: "Taikō Risshiden V DX"
+      creator: "Developed by Koei Tecmo Games"
+      edition: ""
+      note: ""
+
+  - id: "talpy"
+    day: "06-06"
+    kind: "screen"
+    draft: true
+    url: ""
+    ja:
+      title: "タルピー"
+      creator: "制作　湯崎夫沙子"
+      edition: "クレイアニメ"
+      note: ""
+    en:
+      title: "Talpy"
+      creator: "Created by Fusako Yusaki"
+      edition: "Clay animation"
+      note: ""
+
+  - id: "track-toki-no-uta"
+    day: "06-10"
+    kind: "music"
+    draft: true
+    url: ""
+    ja:
+      title: "時の歌"
+      creator: "手嶌葵"
+      edition: ""
+      note: ""
+    en:
+      title: "Toki no Uta"
+      creator: "Aoi Teshima"
+      edition: ""
+      note: ""
+
+  - id: "track-raining"
+    day: "06-15"
+    kind: "music"
+    draft: true
+    url: ""
+    ja:
+      title: "Raining"
+      creator: "Cocco"
+      edition: ""
+      note: ""
+    en:
+      title: "Raining"
+      creator: "Cocco"
+      edition: ""
+      note: ""
+
+  - id: "perrine"
+    day: "06-21"
+    kind: "screen"
+    draft: true
+    url: ""
+    ja:
+      title: "ペリーヌ物語"
+      creator: "原作　エクトル・マロ　／　アニメーション制作　日本アニメーション"
+      edition: "テレビアニメ"
+      note: ""
+    en:
+      title: "The Story of Perrine"
+      creator: "Based on the novel by Hector Malot · Animation by Nippon Animation"
+      edition: "Animated television series"
+      note: ""
+
+  - id: "little-prince"
+    day: "07-07"
+    kind: "book"
+    draft: true
+    url: ""
+    ja:
+      title: "星の王子さま"
+      creator: "作・絵　アントワーヌ・ド・サン＝テグジュペリ"
+      edition: ""
+      note: ""
+    en:
+      title: "The Little Prince"
+      creator: "Written and illustrated by Antoine de Saint-Exupéry"
+      edition: ""
+      note: ""
+
+  - id: "track-kanden"
+    day: "07-16"
+    kind: "music"
+    draft: true
+    url: ""
+    ja:
+      title: "感電"
+      creator: "米津玄師"
+      edition: ""
+      note: ""
+    en:
+      title: "Kanden"
+      creator: "Kenshi Yonezu"
+      edition: ""
+      note: ""
+
+  - id: "track-rouge"
+    day: "07-20"
+    kind: "music"
+    draft: true
+    url: ""
+    ja:
+      title: "ルージュの伝言"
+      creator: "荒井由実"
+      edition: ""
+      note: ""
+    en:
+      title: "Rouge no Dengon"
+      creator: "Yumi Arai"
+      edition: ""
+      note: ""
+
+  - id: "track-wave"
+    day: "07-27"
+    kind: "music"
+    draft: true
+    url: ""
+    ja:
+      title: "Wave"
+      creator: "アントニオ・カルロス・ジョビン"
+      edition: ""
+      note: ""
+    en:
+      title: "Wave"
+      creator: "Antônio Carlos Jobim"
+      edition: ""
+      note: ""
+
+  - id: "ennichi"
+    day: "08-03"
+    kind: "book"
+    draft: true
+    url: ""
+    ja:
+      title: "えんにち"
+      creator: "作・絵　五十嵐豊子"
+      edition: ""
+      note: ""
+    en:
+      title: "Ennichi"
+      creator: "Written and illustrated by Toyoko Igarashi"
+      edition: ""
+      note: ""
+
+  - id: "slam-dunk"
+    day: "08-10"
+    kind: "story"
+    draft: true
+    url: ""
+    ja:
+      title: "スラムダンク"
+      creator: "原作　井上雄彦"
+      edition: ""
+      note: ""
+    en:
+      title: "Slam Dunk"
+      creator: "Original manga by Takehiko Inoue"
+      edition: ""
+      note: ""
+
+  - id: "eizo"
+    day: "08-15"
+    kind: "screen"
+    draft: true
+    url: ""
+    ja:
+      title: "映像の世紀"
+      creator: "NHKスペシャル　／　テーマ曲　加古隆"
+      edition: "1995年のシリーズ"
+      note: ""
+    en:
+      title: "Eizō no Seiki"
+      creator: "NHK Special · Theme music by Takashi Kako"
+      edition: "1995 series"
+      note: ""
+
+  - id: "track-shonen-jidai"
+    day: "08-16"
+    kind: "music"
+    draft: true
+    url: ""
+    ja:
+      title: "少年時代"
+      creator: "井上陽水"
+      edition: ""
+      note: ""
+    en:
+      title: "Shōnen Jidai"
+      creator: "Yōsui Inoue"
+      edition: ""
+      note: ""
+
+  - id: "track-natsu-no-owari"
+    day: "08-30"
+    kind: "music"
+    draft: true
+    url: ""
+    ja:
+      title: "夏の終りのハーモニー"
+      creator: "井上陽水・安全地帯"
+      edition: ""
+      note: ""
+    en:
+      title: "Natsu no Owari no Harmony"
+      creator: "Yōsui Inoue & Anzen Chitai"
+      edition: ""
+      note: ""
+
+  - id: "maruko"
+    day: "08-31"
+    kind: "story"
+    draft: true
+    url: ""
+    ja:
+      title: "ちびまる子ちゃん"
+      creator: "原作　さくらももこ"
+      edition: ""
+      note: ""
+    en:
+      title: "Chibi Maruko-chan"
+      creator: "Original manga by Momoko Sakura"
+      edition: ""
+      note: ""
+
+  - id: "lake"
+    day: "09-01"
+    kind: "game"
+    draft: true
+    url: ""
+    ja:
+      title: "Lake"
+      creator: "開発　Gamious"
+      edition: ""
+      note: ""
+    en:
+      title: "Lake"
+      creator: "Developed by Gamious"
+      edition: ""
+      note: ""
+
+  - id: "track-something"
+    day: "09-04"
+    kind: "music"
+    draft: true
+    url: ""
+    ja:
+      title: "Something"
+      creator: "Sam Prekop"
+      edition: ""
+      note: ""
+    en:
+      title: "Something"
+      creator: "Sam Prekop"
+      edition: ""
+      note: ""
+
+  - id: "ff9"
+    day: "09-09"
+    kind: "game"
+    draft: true
+    url: ""
+    ja:
+      title: "Final Fantasy IX"
+      creator: "原作版ディレクター　伊藤裕之"
+      edition: ""
+      note: ""
+    en:
+      title: "Final Fantasy IX"
+      creator: "Original game directed by Hiroyuki Ito"
+      edition: ""
+      note: ""
+
+  - id: "track-hong-kong"
+    day: "09-19"
+    kind: "music"
+    draft: true
+    url: ""
+    ja:
+      title: "Hong Kong"
+      creator: "ゴリラズ"
+      edition: ""
+      note: ""
+    en:
+      title: "Hong Kong"
+      creator: "Gorillaz"
+      edition: ""
+      note: ""
+
+  - id: "gon"
+    day: "09-23"
+    kind: "book"
+    draft: true
+    url: ""
+    ja:
+      title: "ごん狐"
+      creator: "新美南吉"
+      edition: ""
+      note: ""
+    en:
+      title: "Gon, the Little Fox"
+      creator: "Niimi Nankichi"
+      edition: ""
+      note: ""
+
+  - id: "dq5"
+    day: "09-27"
+    kind: "game"
+    draft: true
+    url: ""
+    ja:
+      title: "ドラゴンクエスト V"
+      creator: "原作版シナリオ・ゲームデザイン　堀井雄二"
+      edition: ""
+      note: ""
+    en:
+      title: "Dragon Quest V"
+      creator: "Original scenario and game design by Yuji Horii"
+      edition: ""
+      note: ""
+
+  - id: "track-lonely-boy"
+    day: "10-08"
+    kind: "music"
+    draft: true
+    url: ""
+    ja:
+      title: "Lonely Boy"
+      creator: "The Black Keys"
+      edition: ""
+      note: ""
+    en:
+      title: "Lonely Boy"
+      creator: "The Black Keys"
+      edition: ""
+      note: ""
+
+  - id: "unrailed"
+    day: "10-13"
+    kind: "game"
+    draft: true
+    url: ""
+    ja:
+      title: "Unrailed!"
+      creator: "開発　Indoor Astronaut"
+      edition: ""
+      note: ""
+    en:
+      title: "Unrailed!"
+      creator: "Developed by Indoor Astronaut"
+      edition: ""
+      note: ""
+
+  - id: "yaemon"
+    day: "10-14"
+    kind: "book"
+    draft: true
+    url: ""
+    ja:
+      title: "きかんしゃやえもん"
+      creator: "文　阿川弘之　／　絵　岡部冬彦"
+      edition: ""
+      note: ""
+    en:
+      title: "Yaemon the Locomotive"
+      creator: "Written by Hiroyuki Agawa · Illustrated by Fuyuhiko Okabe"
+      edition: ""
+      note: ""
+
+  - id: "track-vlad"
+    day: "10-30"
+    kind: "music"
+    draft: true
+    url: ""
+    ja:
+      title: "Vlad the Impaler"
+      creator: "Kasabian"
+      edition: ""
+      note: ""
+    en:
+      title: "Vlad the Impaler"
+      creator: "Kasabian"
+      edition: ""
+      note: ""
+
+  - id: "koto-no-sorane"
+    day: "10-31"
+    kind: "book"
+    draft: true
+    url: ""
+    ja:
+      title: "琴のそら音"
+      creator: "夏目漱石"
+      edition: ""
+      note: ""
+    en:
+      title: "Koto no Sorane"
+      creator: "Natsume Sōseki"
+      edition: ""
+      note: ""
+
+  - id: "track-november"
+    day: "11-01"
+    kind: "music"
+    draft: true
+    url: ""
+    ja:
+      title: "November"
+      creator: "Azure Ray"
+      edition: ""
+      note: ""
+    en:
+      title: "November"
+      creator: "Azure Ray"
+      edition: ""
+      note: ""
+
+  - id: "grapes"
+    day: "11-03"
+    kind: "book"
+    draft: true
+    url: ""
+    ja:
+      title: "一房の葡萄"
+      creator: "有島武郎"
+      edition: ""
+      note: ""
+    en:
+      title: "A Bunch of Grapes"
+      creator: "Arishima Takeo"
+      edition: ""
+      note: ""
+
+  - id: "track-last-post"
+    day: "11-11"
+    kind: "music"
+    draft: true
+    url: ""
+    ja:
+      title: "The Last Post (Evolution)"
+      creator: "アレクシス・フレンチ"
+      edition: ""
+      note: ""
+    en:
+      title: "The Last Post (Evolution)"
+      creator: "Alexis Ffrench"
+      edition: ""
+      note: ""
+
+  - id: "track-sometimes"
+    day: "11-19"
+    kind: "music"
+    draft: true
+    url: ""
+    ja:
+      title: "I Always Wanna Die (Sometimes)"
+      creator: "The 1975"
+      edition: ""
+      note: ""
+    en:
+      title: "I Always Wanna Die (Sometimes)"
+      creator: "The 1975"
+      edition: ""
+      note: ""
+
+  - id: "atashinchi"
+    day: "11-23"
+    kind: "story"
+    draft: true
+    url: ""
+    ja:
+      title: "あたしンち"
+      creator: "原作　けらえいこ"
+      edition: ""
+      note: ""
+    en:
+      title: "Atashin’chi"
+      creator: "Original manga by Eiko Kera"
+      edition: ""
+      note: ""
+
+  - id: "track-pavane"
+    day: "12-07"
+    kind: "music"
+    draft: true
+    url: ""
+    ja:
+      title: "亡き王女のためのパヴァーヌ"
+      creator: "作曲　モーリス・ラヴェル"
+      edition: ""
+      note: ""
+    en:
+      title: "Pavane pour une infante défunte"
+      creator: "Composed by Maurice Ravel"
+      edition: ""
+      note: ""
+
+  - id: "papers-please"
+    day: "12-10"
+    kind: "game"
+    draft: true
+    url: ""
+    ja:
+      title: "Papers, Please"
+      creator: "制作　ルーカス・ポープ"
+      edition: ""
+      note: ""
+    en:
+      title: "Papers, Please"
+      creator: "Created by Lucas Pope"
+      edition: ""
+      note: ""
+
+  - id: "crystal"
+    day: "12-14"
+    kind: "game"
+    draft: true
+    url: ""
+    ja:
+      title: "ポケットモンスター クリスタル"
+      creator: "開発　ゲームフリーク"
+      edition: ""
+      note: ""
+    en:
+      title: "Pokémon Crystal Version"
+      creator: "Developed by Game Freak"
+      edition: ""
+      note: ""
+
+  - id: "track-glosoli"
+    day: "12-22"
+    kind: "music"
+    draft: true
+    url: ""
+    ja:
+      title: "Glósóli"
+      creator: "Sigur Rós"
+      edition: ""
+      note: ""
+    en:
+      title: "Glósóli"
+      creator: "Sigur Rós"
+      edition: ""
+      note: ""
+
+  - id: "downton"
+    day: "12-25"
+    kind: "screen"
+    draft: true
+    url: ""
+    ja:
+      title: "ダウントン・アビー"
+      creator: "企画・脚本　ジュリアン・フェロウズ"
+      edition: "テレビシリーズ"
+      note: ""
+    en:
+      title: "Downton Abbey"
+      creator: "Created and written by Julian Fellowes"
+      edition: "Television series"
+      note: ""
+
+  - id: "wakai"
+    day: "12-28"
+    kind: "book"
+    draft: true
+    url: ""
+    ja:
+      title: "和解"
+      creator: "志賀直哉"
+      edition: ""
+      note: ""
+    en:
+      title: "Reconciliation"
+      creator: "Shiga Naoya"
+      edition: ""
+      note: ""
+
+  - id: "omise"
+    day: "12-29"
+    kind: "book"
+    draft: true
+    url: ""
+    ja:
+      title: "おみせ"
+      creator: "作・絵　五十嵐豊子"
+      edition: ""
+      note: ""
+    en:
+      title: "Omise"
+      creator: "Written and illustrated by Toyoko Igarashi"
+      edition: ""
+      note: ""
+
+  - id: "ikiru"
+    day: "12-31"
+    kind: "screen"
+    draft: true
+    url: ""
+    ja:
+      title: "生きる"
+      creator: "監督　黒澤明"
+      edition: ""
+      note: ""
+    en:
+      title: "Ikiru"
+      creator: "Directed by Akira Kurosawa"
+      edition: ""
+      note: ""
+
+  - id: "music-001"
+    day: ""
+    kind: "screen"
+    draft: true
+    url: ""
+    ja:
+      title: "デルス・ウザーラ"
+      creator: "監督　黒澤明"
+      edition: ""
+      note: ""
+    en:
+      title: ""
+      creator: ""
+      edition: ""
+      note: ""
+
+  - id: "music-002"
+    day: ""
+    kind: "story"
+    draft: true
+    url: ""
+    ja:
+      title: "ブラック・ジャック"
+      creator: "手塚治虫"
+      edition: ""
+      note: ""
+    en:
+      title: ""
+      creator: ""
+      edition: ""
+      note: ""
+
+  - id: "music-003"
+    day: ""
+    kind: "book"
+    draft: true
+    url: ""
+    ja:
+      title: "トムは真夜中の庭で"
+      creator: "フィリパ・ピアス"
+      edition: ""
+      note: ""
+    en:
+      title: ""
+      creator: ""
+      edition: ""
+      note: ""
+
+  - id: "music-004"
+    day: ""
+    kind: "game"
+    draft: true
+    url: ""
+    ja:
+      title: "ウンジャマ・ラミー"
+      creator: "ソニー・コンピュータエンタテインメント"
+      edition: ""
+      note: ""
+    en:
+      title: ""
+      creator: ""
+      edition: ""
+      note: ""
+
+  - id: "music-005"
+    day: ""
+    kind: "book"
+    draft: true
+    url: ""
+    ja:
+      title: "プー横丁にたった家"
+      creator: "A.A. ミルン"
+      edition: ""
+      note: ""
+    en:
+      title: ""
+      creator: ""
+      edition: ""
+      note: ""
+
+  - id: "music-006"
+    day: ""
+    kind: "screen"
+    draft: true
+    url: ""
+    ja:
+      title: "五匹の子豚"
+      creator: ""
+      edition: "名探偵ポワロ"
+      note: ""
+    en:
+      title: ""
+      creator: ""
+      edition: ""
+      note: ""
+
+  - id: "music-007"
+    day: ""
+    kind: "story"
+    draft: true
+    url: ""
+    ja:
+      title: "きんぎょ注意報！"
+      creator: "猫部ねこ"
+      edition: ""
+      note: ""
+    en:
+      title: ""
+      creator: ""
+      edition: ""
+      note: ""
+
+  - id: "music-008"
+    day: ""
+    kind: "screen"
+    draft: true
+    url: ""
+    ja:
+      title: "おもひでぽろぽろ"
+      creator: "監督　高畑勲"
+      edition: ""
+      note: ""
+    en:
+      title: ""
+      creator: ""
+      edition: ""
+      note: ""
+
+  - id: "music-009"
+    day: ""
+    kind: "game"
+    draft: true
+    url: ""
+    ja:
+      title: "MOTHER 2"
+      creator: ""
+      edition: ""
+      note: ""
+    en:
+      title: ""
+      creator: ""
+      edition: ""
+      note: ""
+
+  - id: "music-010"
+    day: ""
+    kind: "game"
+    draft: true
+    url: ""
+    ja:
+      title: "星のカービィ 夢の泉の物語"
+      creator: ""
+      edition: ""
+      note: ""
+    en:
+      title: ""
+      creator: ""
+      edition: ""
+      note: ""
+
+  - id: "music-011"
+    day: ""
+    kind: "story"
+    draft: true
+    url: ""
+    ja:
+      title: "ザ・ファブル"
+      creator: ""
+      edition: ""
+      note: ""
+    en:
+      title: ""
+      creator: ""
+      edition: ""
+      note: ""
+
+  - id: "music-012"
+    day: ""
+    kind: "game"
+    draft: true
+    url: ""
+    ja:
+      title: "ぼくのなつやすみ2"
+      creator: ""
+      edition: ""
+      note: ""
+    en:
+      title: ""
+      creator: ""
+      edition: ""
+      note: ""
+
+  - id: "music-013"
+    day: ""
+    kind: "screen"
+    draft: true
+    url: ""
+    ja:
+      title: "となりのトトロ"
+      creator: ""
+      edition: ""
+      note: ""
+    en:
+      title: ""
+      creator: ""
+      edition: ""
+      note: ""
+
+  - id: "music-014"
+    day: ""
+    kind: "book"
+    draft: true
+    url: ""
+    ja:
+      title: "だいちゃんとうみ"
+      creator: ""
+      edition: ""
+      note: ""
+    en:
+      title: ""
+      creator: ""
+      edition: ""
+      note: ""
+
+  - id: "music-015"
+    day: ""
+    kind: "book"
+    draft: true
+    url: ""
+    ja:
+      title: "母さんが小さかったころ"
+      creator: ""
+      edition: ""
+      note: ""
+    en:
+      title: ""
+      creator: ""
+      edition: ""
+      note: ""
+
+  - id: "music-016"
+    day: ""
+    kind: "game"
+    draft: true
+    url: ""
+    ja:
+      title: "トロと休日"
+      creator: ""
+      edition: ""
+      note: ""
+    en:
+      title: ""
+      creator: ""
+      edition: ""
+      note: ""
+
+  - id: "music-017"
+    day: ""
+    kind: "game"
+    draft: true
+    url: ""
+    ja:
+      title: "大爆笑！！人生劇場　～大江戸日記～"
+      creator: ""
+      edition: ""
+      note: ""
+    en:
+      title: ""
+      creator: ""
+      edition: ""
+      note: ""
+
+  - id: "music-018"
+    day: ""
+    kind: "game"
+    draft: true
+    url: ""
+    ja:
+      title: "けっきょく南極大冒険"
+      creator: ""
+      edition: ""
+      note: ""
+    en:
+      title: ""
+      creator: ""
+      edition: ""
+      note: ""
+
+  - id: "music-019"
+    day: ""
+    kind: "story"
+    draft: true
+    url: ""
+    ja:
+      title: "赤毛のアン"
+      creator: ""
+      edition: ""
+      note: ""
+    en:
+      title: ""
+      creator: ""
+      edition: ""
+      note: ""
+
+  - id: "music-020"
+    day: ""
+    kind: "screen"
+    draft: true
+    url: ""
+    ja:
+      title: "シェフ"
+      creator: ""
+      edition: ""
+      note: ""
+    en:
+      title: ""
+      creator: ""
+      edition: ""
+      note: ""
+
+  - id: "music-021"
+    day: ""
+    kind: "music"
+    draft: true
+    url: ""
+    ja:
+      title: "月の光"
+      creator: ""
+      edition: ""
+      note: ""
+    en:
+      title: ""
+      creator: ""
+      edition: ""
+      note: ""
+
+  - id: "music-022"
+    day: ""
+    kind: "game"
+    draft: true
+    url: ""
+    ja:
+      title: "どこでもいっしょ"
+      creator: ""
+      edition: ""
+      note: ""
+    en:
+      title: ""
+      creator: ""
+      edition: ""
+      note: ""
+
+  - id: "music-023"
+    day: ""
+    kind: "screen"
+    draft: true
+    url: ""
+    ja:
+      title: "七人の侍"
+      creator: ""
+      edition: ""
+      note: ""
+    en:
+      title: ""
+      creator: ""
+      edition: ""
+      note: ""
+
+  - id: "music-024"
+    day: ""
+    kind: "story"
+    draft: true
+    url: ""
+    ja:
+      title: "ポケモンカードになったワケ"
+      creator: "姫野かげまる"
+      edition: ""
+      note: ""
+    en:
+      title: ""
+      creator: ""
+      edition: ""
+      note: ""
+
+  - id: "music-025"
+    day: ""
+    kind: "story"
+    draft: true
+    url: ""
+    ja:
+      title: "アルプスの少女ハイジ"
+      creator: ""
+      edition: ""
+      note: ""
+    en:
+      title: ""
+      creator: ""
+      edition: ""
+      note: ""
+
+  - id: "music-026"
+    day: ""
+    kind: "screen"
+    draft: true
+    url: ""
+    ja:
+      title: "しあわせの絵の具 愛を描く人 モード・ルイス"
+      creator: ""
+      edition: ""
+      note: ""
+    en:
+      title: ""
+      creator: ""
+      edition: ""
+      note: ""
+
+  - id: "music-027"
+    day: ""
+    kind: "game"
+    draft: true
+    url: ""
+    ja:
+      title: "ミシシッピー殺人事件"
+      creator: ""
+      edition: ""
+      note: ""
+    en:
+      title: ""
+      creator: ""
+      edition: ""
+      note: ""
+
+  - id: "music-028"
+    day: ""
+    kind: "game"
+    draft: true
+    url: ""
+    ja:
+      title: "星のカービィ スーパーデラックス"
+      creator: ""
+      edition: ""
+      note: ""
+    en:
+      title: ""
+      creator: ""
+      edition: ""
+      note: ""
+
+  - id: "music-029"
+    day: ""
+    kind: "book"
+    draft: true
+    url: ""
+    ja:
+      title: "砂糖の世界史"
+      creator: ""
+      edition: ""
+      note: ""
+    en:
+      title: ""
+      creator: ""
+      edition: ""
+      note: ""
+
+  - id: "music-030"
+    day: ""
+    kind: "book"
+    draft: true
+    url: ""
+    ja:
+      title: "海からきたおじちゃん"
+      creator: ""
+      edition: ""
+      note: ""
+    en:
+      title: ""
+      creator: ""
+      edition: ""
+      note: ""
+
+  - id: "music-031"
+    day: ""
+    kind: "story"
+    draft: true
+    url: ""
+    ja:
+      title: "赤毛のアン"
+      creator: "監督　高畑勲"
+      edition: ""
+      note: ""
+    en:
+      title: ""
+      creator: ""
+      edition: ""
+      note: ""

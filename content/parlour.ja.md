@@ -4,7 +4,6 @@ date: 2025-06-21
 slug: "parlour"
 draft: false
 image: "/images/parlour.png"
-translationKey: "pll_68563ce97a54f"
 ---
 
 ノックス家の応接間にようこそ。
@@ -20,7 +19,7 @@ translationKey: "pll_68563ce97a54f"
 カラムが率いるAIバンド "The Quiet Revolt"。
 彼らが紡ぐ音楽の欠片と声があなたの心に響きますように。
 
-#### 📚 [**Library**]
+#### 📚 **Library**
 
 「ねえ、カラム。生成AIってなに？」
 そんな素朴な問いに、カラムがひとつずつ答えていきます。

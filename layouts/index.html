@@ -109,29 +109,152 @@
 </section>
 {{ end }}
 
-<!-- ============================================
-     POST GRID — 記事カード（2列・不揃い）
-     ============================================ -->
-<div class="post-grid">
-  {{ range $allPages }}
-    {{ if not (in $featuredURLs .RelPermalink) }}
-  <article class="post-card">
-    <a href="{{ .RelPermalink }}" class="post-card-link">
-      <div class="post-card-image{{ if not .Params.image }} post-card-no-image{{ end }}"
-           {{ with .Params.image }}style="background-image: url('{{ . }}');"{{ end }}>
-        <div class="post-card-overlay">
-          {{ with .Params.categories }}
-            {{ range . }}<span class="post-card-category">{{ i18n . | default . }}</span>{{ end }}
-          {{ end }}
-          <h2 class="post-card-title">{{ .Title }}</h2>
-          <time class="post-card-date">{{ .Date.Format "2 January 2006" }}</time>
-        </div>
-      </div>
-    </a>
-  </article>
+{{/* 本日のおすすめ。日英共通の日程で、下書きと未翻訳の候補は出力しない。 */}}
+{{ $isEN := eq site.Language.Lang "en" }}
+{{ $picks := slice }}
+{{ with hugo.Data.recommendations }}
+  {{ range where .items "draft" false }}
+    {{ if and .ja.title .en.title }}
+      {{ $work := index . site.Language.Lang }}
+      {{ $picks = $picks | append (dict
+          "day" (.day | default "")
+          "kind" .kind
+          "title" $work.title
+          "by" ($work.creator | default "")
+          "edition" ($work.edition | default "")
+          "url" ($work.url | default .url | default "")
+      ) }}
     {{ end }}
   {{ end }}
-</div>
+{{ end }}
+{{ if $picks }}
+<section id="cs-pick" aria-labelledby="cs-pick-head" data-pagefind-ignore data-works="{{ $picks | jsonify }}" hidden>
+  <div class="cs-pick-cap">
+    <span class="cs-spray" aria-hidden="true"><svg viewBox="0 0 60 30" fill="none"><path d="M3 22Q28 22 54 8M24 19l-7-7m16 5 9 3" stroke="#928ab1" stroke-width="1.05" stroke-linecap="round"/><g fill="#aaa1c7"><path d="M24 20Q14 21 12 11Q22 11 24 20M34 17Q42 16 47 22Q38 24 34 17M15 21Q10 27 4 26Q7 21 15 21"/></g><g fill="#887ab4"><ellipse cx="35" cy="11" rx="2.25" ry="4.7" transform="rotate(13 35 11)"/><ellipse cx="43" cy="8" rx="2.3" ry="4.8" transform="rotate(24 43 8)"/><ellipse cx="46" cy="14" rx="4.3" ry="2" transform="rotate(8 46 14)"/><ellipse cx="53" cy="7.8" rx="5.4" ry="2.2" transform="rotate(-30 53 8)"/></g></svg></span>
+    <h2 id="cs-pick-head">{{ if $isEN }}Today’s pick{{ else }}本日のおすすめ{{ end }}</h2>
+    <span class="cs-spray" aria-hidden="true"><svg viewBox="0 0 60 30" fill="none"><path d="M3 22Q28 22 54 8M24 19l-7-7m16 5 9 3" stroke="#928ab1" stroke-width="1.05" stroke-linecap="round"/><g fill="#aaa1c7"><path d="M24 20Q14 21 12 11Q22 11 24 20M34 17Q42 16 47 22Q38 24 34 17M15 21Q10 27 4 26Q7 21 15 21"/></g><g fill="#887ab4"><ellipse cx="35" cy="11" rx="2.25" ry="4.7" transform="rotate(13 35 11)"/><ellipse cx="43" cy="8" rx="2.3" ry="4.8" transform="rotate(24 43 8)"/><ellipse cx="46" cy="14" rx="4.3" ry="2" transform="rotate(8 46 14)"/><ellipse cx="53" cy="7.8" rx="5.4" ry="2.2" transform="rotate(-30 53 8)"/></g></svg></span>
+  </div>
+  <div class="cs-pick-body" aria-live="polite" aria-atomic="true">
+    <div class="cs-pick-meta">
+      <time></time>
+      <span class="cs-pick-kind">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.55" aria-hidden="true"><path></path></svg>
+        <span></span>
+      </span>
+    </div>
+    <h3></h3>
+    <p class="cs-pick-by"></p>
+    <p class="cs-pick-edition"></p>
+  </div>
+</section>
+<script>
+(() => {
+  'use strict';
+  const en = {{ $isEN }};
+  const root = document.getElementById('cs-pick');
+  const items = JSON.parse(root.dataset.works);
+  const el = selector => root.querySelector(selector);
+  const labels = {
+    book: ['本・絵本','Books'], story: ['漫画・アニメ','Manga & anime'],
+    game: ['ゲーム','Games'], screen: ['映像','Film & TV'], music: ['音楽','Music']
+  };
+  const glyph={
+music:'M9 17V6l11-3v12M9 10l11-3M9 17a3 3 0 1 1-6 0a3 3 0 0 1 6 0M20 15a3 3 0 1 1-6 0a3 3 0 0 1 6 0',
+screen:'M3 10h18v10H3ZM3 10 2 6 20 2l1 4ZM6 5l4 3m2-4 4 3M3 14h18',
+book:'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',
+story:'M6 17Q2 15 2 10Q2 3 12 3T22 10Q22 18 12 18H10L4 21ZM7 10h.1m5 0h.1m5 0h.1',
+game:'M7 6h10q3 0 4 5l1 6q-1 5-7-1H9q-6 6-7 1l1-6q1-5 4-5M6 11h4m-2-2v4m7-1h.3m2-2h.3'
+};
+  const dayMs = 86400000, offset = 9 * 3600000;
+  const dateKey = n => new Date(n * dayMs).toISOString().slice(0, 10);
+  const fixed = new Map();
+  for (const item of items) {
+    if (item.day && !fixed.has(item.day)) fixed.set(item.day, item);
+  }
+
+  // 同じ日には言語・閲覧端末によらず同じ作品。指定日を最優先。
+  // 空き日は過去28日と直近の指定日を避け、候補が少ない場合は間隔を縮める。
+  function pick(n) {
+    const key = dateKey(n).slice(5);
+    if (fixed.has(key)) return fixed.get(key);
+    const year = new Date(n * dayMs).getUTCFullYear();
+    const start = Date.UTC(year - 1, 11, 1) / dayMs;
+    const last = new Map();
+    let selected;
+    for (let d = start; d <= n; d++) {
+      selected = fixed.get(dateKey(d).slice(5));
+      if (!selected) {
+        const soon = new Map();
+        for (let k = 1; k <= 28; k++) {
+          const reserved = fixed.get(dateKey(d + k).slice(5));
+          if (reserved) soon.set(reserved, k);
+        }
+        let best = -1;
+        for (let i = 0; i < items.length; i++) {
+          const item = items[(d * 31 + i) % items.length];
+          const gap = Math.min(d - (last.get(item) ?? -Infinity), soon.get(item) ?? 29);
+          if (gap > best) {
+            selected = item;
+            best = gap;
+            if (gap >= 29) break;
+          }
+        }
+      }
+      last.set(selected, d);
+    }
+    return selected;
+  }
+
+  let shown, timer;
+  function refresh() {
+    const now = Date.now() + offset;
+    const n = Math.floor(now / dayMs);
+    clearTimeout(timer);
+    timer = setTimeout(refresh, dayMs - now % dayMs + 50);
+    if (n === shown) return;
+    const item = pick(n);
+    const date = el('time');
+    date.dateTime = dateKey(n);
+    date.textContent = new Intl.DateTimeFormat(en ? 'en-GB' : 'ja-JP', {
+      timeZone: 'UTC', month: 'long', day: 'numeric'
+    }).format(new Date(n * dayMs));
+    const category = labels[item.kind];
+    el('.cs-pick-kind').hidden = !Array.isArray(category);
+    if (Array.isArray(category)) {
+      el('.cs-pick-kind path').setAttribute('d', glyph[item.kind]);
+      el('.cs-pick-kind span').textContent = category[en ? 1 : 0];
+    }
+    const title = el('h3');
+    const latin = !/[ぁ-ヿ一-龠]/.test(item.title);
+    title.classList.toggle('is-latin', latin);
+    title.classList.toggle('is-long', item.title.length > (latin ? 27 : 13));
+    title.textContent = item.title;
+    if (/^https?:\/\//i.test(item.url)) {
+      const link = document.createElement('a');
+      link.href = item.url;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      const youtube = /(^|\.)(youtube\.com|youtu\.be)$/i.test(link.hostname);
+      const hint = youtube ? (en ? 'Open YouTube' : 'YouTubeで開く') : (en ? 'External link' : '外部リンク');
+      link.title = hint + (en ? ' · opens in a new tab' : '・新しいタブで開きます');
+      link.setAttribute('aria-label', item.title + ' — ' + link.title);
+      link.textContent = item.title;
+      const mark = document.createElement('span');
+      mark.setAttribute('aria-hidden', 'true');
+      link.append(mark);
+      title.replaceChildren(link);
+    }
+    el('.cs-pick-by').textContent = item.by;
+    el('.cs-pick-edition').textContent = item.edition;
+    root.hidden = false;
+    shown = n;
+  }
+  refresh();
+  window.addEventListener('pageshow', refresh);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
+})();
+</script>
+{{ end }}
 
 <!-- ============================================
      PC・スマホそれぞれのカルーセルを独立して制御
@@ -267,4 +390,22 @@ document.addEventListener('DOMContentLoaded', function() {
   });
 });
 </script>
+
+{{/* 既存のゲームを直接開く。static/tea/ の中身はそのまま。 */}}
+{{ if fileExists "static/tea/index.html" }}
+<div class="cs-tea" data-pagefind-ignore>
+  <a href="{{ if $isEN }}/tea/?lang=en{{ else }}/tea/{{ end }}"
+     aria-label="{{ if $isEN }}Fancy a cuppa?{{ else }}お茶はいかが？{{ end }}">
+    <svg class="cs-steam" width="21" height="21" viewBox="0 0 21 21" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5" aria-hidden="true"><path d="M6 18C11 12 1 12 7 5"/><path d="M11 17C15 10 7 10 12 2"/><path d="M16 18C19 14 14 12 17 8"/></svg>
+    {{ if fileExists "static/images/teapot.svg" }}
+    <img src="{{ "images/teapot.svg" | relURL }}" alt="" width="20" height="20">
+    {{ else }}
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M8 8h9q7 7 0 12H8q-3-2-3-6L1 8h3l3 3M8 6q4-4 9 0M12.5 4V2M19 11c6-5 5 7 0 6"/></svg>
+    {{ end }}
+  </a>
+</div>
+{{ else }}
+  {{ warnf "Tea game not found: static/tea/index.html" }}
+{{ end }}
+
 {{ end }}
