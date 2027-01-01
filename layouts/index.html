@@ -395,7 +395,8 @@ document.addEventListener('DOMContentLoaded', function() {
 {{ if fileExists "static/tea/index.html" }}
 <div class="cs-tea" data-pagefind-ignore>
   <a href="{{ if $isEN }}/tea/?lang=en{{ else }}/tea/{{ end }}"
-     aria-label="{{ if $isEN }}Fancy a cuppa?{{ else }}お茶はいかが？{{ end }}">
+     target="_blank" rel="noopener noreferrer"
+     aria-label="{{ if $isEN }}Fancy a cuppa? Opens in a new tab or window.{{ else }}お茶はいかが？ 新しいタブまたはウィンドウで開きます{{ end }}">
     <svg class="cs-steam" width="21" height="21" viewBox="0 0 21 21" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5" aria-hidden="true"><path d="M6 18C11 12 1 12 7 5"/><path d="M11 17C15 10 7 10 12 2"/><path d="M16 18C19 14 14 12 17 8"/></svg>
     {{ if fileExists "static/images/teapot.svg" }}
     <img src="{{ "images/teapot.svg" | relURL }}" alt="" width="20" height="20">
